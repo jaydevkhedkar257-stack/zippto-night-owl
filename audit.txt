@@ -1,0 +1,76 @@
+
+=== cost_rider_by_hour.csv: 24 rows, 0 exact duplicates ===
+['hour', 'rider_cost_per_order']
+('0', '58.0')
+('1', '58.0')
+('2', '58.0')
+('3', '58.0')
+('4', '42.0')
+  hour: 24 distinct, 0 nulls [('8', 1), ('16', 1), ('17', 1), ('1', 1), ('18', 1), ('22', 1), ('5', 1), ('7', 1), ('9', 1), ('6', 1), ('11', 1), ('12', 1), ('3', 1), ('4', 1), ('14', 1), ('10', 1), ('0', 1), ('21', 1), ('13', 1), ('19', 1), ('23', 1), ('15', 1), ('20', 1), ('2', 1)]
+  rider_cost_per_order: 3 distinct, 0 nulls [('34.0', 16), ('42.0', 4), ('58.0', 4)]
+
+=== customers.csv: 42000 rows, 0 exact duplicates ===
+['customer_id', 'city', 'signup_date']
+('C000000', 'Bengaluru', '2026-04-28')
+('C000001', 'Mumbai', '2026-02-14')
+('C000002', 'Mumbai', '2026-07-30')
+('C000003', 'Mumbai', '2026-06-20')
+('C000004', 'Mumbai', '2025-09-30')
+  customer_id: 42000 distinct, 0 nulls
+  city: 4 distinct, 0 nulls [('Bengaluru', 14374), ('Mumbai', 12641), ('Gurugram', 7527), ('Hyderabad', 7458)]
+  signup_date: 400 distinct, 0 nulls
+
+=== experiment_assignment.csv: 42000 rows, 0 exact duplicates ===
+['customer_id', 'experiment_group', 'assigned_at']
+('C000000', 'control', '2026-09-28')
+('C000001', 'free_delivery', '2026-09-28')
+('C000002', 'free_delivery', '2026-09-28')
+('C000003', 'free_delivery', '2026-09-28')
+('C000004', 'control', '2026-09-28')
+  customer_id: 42000 distinct, 0 nulls
+  experiment_group: 2 distinct, 0 nulls [('free_delivery', 21098), ('control', 20902)]
+  assigned_at: 1 distinct, 0 nulls [('2026-09-28', 42000)]
+
+=== orders.csv: 340249 rows, 1133 exact duplicates ===
+['order_id', 'customer_id', 'store_id', 'rider_id', 'city', 'created_at', 'source_system', 'status', 'gmv', 'discount', 'delivery_fee', 'promo_code', 'promised_minutes', 'delivered_minutes', 'is_test']
+('O0070731', 'C035633', 'SGUR06', 'RGUR039', 'Gurugram', '2026-08-24T13:17:47Z', 'legacy_pos', 'DELIVERED', '675.72', '0.0', '15.0', None, '10', '13.0', 'False')
+('O0281663', 'C000552', 'SMUM04', 'RMUM037', 'mumbai', '2026-11-10 18:02:19', 'app', 'DELIVERED', '491.49', '0.0', '15.0', None, '10', '9.0', 'False')
+('O0129039', 'C001505', 'SBEN04', 'RBEN045', 'Bengaluru', '2026-09-22 07:25:16', 'app', 'DELIVERED', '953.03', '0.0', '15.0', None, '10', '10.0', 'False')
+('O0012332', 'C028320', 'SBEN02', 'RBEN015', 'bengaluru ', '2026-08-04 12:01:43', 'app', 'DELIVERED', '881.92', '0.0', '15.0', None, '10', '9.0', 'False')
+('O0007271', 'C016718', 'SBEN04', 'RBEN038', 'Bengaluru', '2026-08-09 14:55:58', 'app', 'DELIVERED', '668.43', '0.0', '15.0', None, '10', '7.0', 'False')
+  order_id: 336547 distinct, 0 nulls
+  customer_id: 40403 distinct, 0 nulls
+  store_id: 28 distinct, 0 nulls [('SBEN01', 17733), ('SBEN03', 17615), ('SBEN00', 17615), ('SBEN02', 17577), ('SMUM01', 16149), ('SMUM02', 16039), ('SMUM03', 15909), ('SMUM00', 15899), ('SBEN06', 14867), ('SBEN04', 14811), ('SBEN05', 14785), ('SMUM06', 13562), ('SMUM04', 13293), ('SMUM05', 13252), ('SGUR02', 9379), ('SHYD01', 9330), ('SGUR01', 9298), ('SHYD02', 9275), ('SGUR00', 9273), ('SHYD03', 9252), ('SGUR03', 9234), ('SHYD00', 9033), ('SGUR04', 8001), ('SGUR06', 7920), ('SGUR05', 7851), ('SHYD05', 7798), ('SHYD06', 7787), ('SHYD04', 7712)]
+  rider_id: 240 distinct, 0 nulls
+  city: 13 distinct, 0 nulls [('Bengaluru', 80300), ('Mumbai', 72839), ('Gurugram', 42640), ('Hyderabad', 42111), ('Bombay', 15687), ('mumbai', 15577), ('bengaluru ', 11624), ('Bangalore', 11578), ('BLR', 11501), ('Gurgaon', 9228), ('gurugram', 9088), ('hyderabad ', 9041), ('Hyd', 9035)]
+  created_at: 333070 distinct, 0 nulls
+  source_system: 2 distinct, 0 nulls [('app', 238025), ('legacy_pos', 102224)]
+  status: 3 distinct, 0 nulls [('DELIVERED', 321328), ('REFUNDED', 10128), ('CANCELLED', 8793)]
+  gmv: 105242 distinct, 0 nulls
+  discount: 5120 distinct, 0 nulls
+  delivery_fee: 3 distinct, 0 nulls [('15.0', 299102), ('0.0', 26806), ('25.0', 14341)]
+  promo_code: 2 distinct, 280899 nulls [(None, 280899), ('SAVE15', 53726), ('NIGHT15', 5624)]
+  promised_minutes: 2 distinct, 0 nulls [('10', 307854), ('15', 32395)]
+  delivered_minutes: 24 distinct, 18921 nulls [('9.0', 35136), ('10.0', 34259), ('8.0', 33323), ('11.0', 31365), ('7.0', 29423), ('4.0', 29079), ('12.0', 26241), ('6.0', 23431), ('13.0', 20668), (None, 18921), ('5.0', 17774), ('14.0', 15175), ('15.0', 10366), ('16.0', 6746), ('17.0', 3866), ('18.0', 2219), ('19.0', 1185), ('20.0', 564), ('21.0', 305), ('22.0', 122), ('23.0', 46), ('24.0', 23), ('25.0', 8), ('27.0', 2), ('26.0', 2)]
+  is_test: 2 distinct, 0 nulls [('False', 339332), ('True', 917)]
+
+=== riders.csv: 240 rows, 0 exact duplicates ===
+['rider_id', 'city']
+('RBEN000', 'Bengaluru')
+('RBEN001', 'Bengaluru')
+('RBEN002', 'Bengaluru')
+('RBEN003', 'Bengaluru')
+('RBEN004', 'Bengaluru')
+  rider_id: 240 distinct, 0 nulls
+  city: 4 distinct, 0 nulls [('Mumbai', 60), ('Hyderabad', 60), ('Bengaluru', 60), ('Gurugram', 60)]
+
+=== stores.csv: 28 rows, 0 exact duplicates ===
+['store_id', 'city', 'night_enabled']
+('SBEN00', 'Bengaluru', 'True')
+('SBEN01', 'Bengaluru', 'True')
+('SBEN02', 'Bengaluru', 'True')
+('SBEN03', 'Bengaluru', 'True')
+('SBEN04', 'Bengaluru', 'False')
+  store_id: 28 distinct, 0 nulls [('SMUM02', 1), ('SBEN05', 1), ('SBEN01', 1), ('SMUM03', 1), ('SBEN03', 1), ('SBEN04', 1), ('SGUR01', 1), ('SHYD02', 1), ('SMUM06', 1), ('SMUM05', 1), ('SGUR03', 1), ('SGUR05', 1), ('SHYD06', 1), ('SBEN02', 1), ('SHYD00', 1), ('SHYD04', 1), ('SMUM01', 1), ('SMUM04', 1), ('SHYD01', 1), ('SGUR02', 1), ('SGUR06', 1), ('SBEN00', 1), ('SMUM00', 1), ('SHYD03', 1), ('SHYD05', 1), ('SBEN06', 1), ('SGUR04', 1), ('SGUR00', 1)]
+  city: 4 distinct, 0 nulls [('Bengaluru', 7), ('Hyderabad', 7), ('Gurugram', 7), ('Mumbai', 7)]
+  night_enabled: 2 distinct, 0 nulls [('True', 16), ('False', 12)]

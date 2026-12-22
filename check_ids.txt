@@ -1,0 +1,26 @@
+
+=== status vs sign of gmv ===
+['status', 's', 'count_star()']
+('CANCELLED', 1, 8755)
+('DELIVERED', 1, 320275)
+('REFUNDED', -1, 10086)
+
+=== repeated ids by status combination ===
+['combo', 'count_star()']
+('DELIVERED+DELIVERED', 2424)
+('REFUNDED+REFUNDED', 81)
+('CANCELLED+CANCELLED', 64)
+
+=== one example of each combination ===
+['order_id', 'customer_id', 'store_id', 'rider_id', 'city', 'created_at', 'source_system', 'status', 'gmv', 'discount', 'delivery_fee', 'promo_code', 'promised_minutes', 'delivered_minutes', 'is_test']
+('O0000129', 'C000269', 'SMUM00', 'RMUM027', 'Mumbai', '2026-08-03T01:39:24Z', 'legacy_pos', 'DELIVERED', '473.98', '71.1', '15.0', 'SAVE15', '10', '12.0', 'False')
+('O0000129', 'C000269', 'SMUM00', 'RMUM027', 'mumbai', '2026-08-03 07:09:24', 'app', 'DELIVERED', '473.98', '71.1', '15.0', 'SAVE15', '10', '12.0', 'False')
+('O0007078', 'C016277', 'SGUR03', 'RGUR016', 'gurugram', '2026-08-07 18:33:47', 'app', 'CANCELLED', '494.3', '74.14', '15.0', 'SAVE15', '10', None, 'False')
+('O0007078', 'C016277', 'SGUR03', 'RGUR016', 'Gurugram', '2026-08-07 18:33:47', 'app', 'CANCELLED', '494.3', '74.14', '15.0', 'SAVE15', '10', None, 'False')
+('O0013109-R', 'C029913', 'SBEN05', 'RBEN005', 'Bangalore', '2026-08-06 16:59:06', 'app', 'REFUNDED', '-178.48', '0.0', '0.0', None, '10', None, 'False')
+('O0013109-R', 'C029913', 'SBEN05', 'RBEN005', 'Bengaluru', '2026-08-06T11:29:06Z', 'legacy_pos', 'REFUNDED', '-178.48', '0.0', '0.0', None, '10', None, 'False')
+
+=== timestamp format by source ===
+['source_system', 'has_z', 'count_star()']
+('app', False, 238025)
+('legacy_pos', True, 102224)
