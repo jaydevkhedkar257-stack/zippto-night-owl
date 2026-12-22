@@ -1,0 +1,8 @@
+raw rows: 340249
+after dedup: 336547
+conflicting ids (want 0): 0
+unmapped cities (want 0): 0
+test rows removed: 900
+delivered orders: 316981
+refunds without delivered parent: 0
+refunds timed differently from parent: 10005
