@@ -13,6 +13,26 @@ FROM 'data/clean_orders.parquet' c LEFT JOIN r USING (order_id)
 WHERE c.status = 'DELIVERED'
 """)
 
+# Margin inputs. Assumption: a refund loses the 22% margin on the refunded GMV
+NIGHTS = 56  # 28 Sep to 22 Nov
+con.execute("""
+CREATE VIEW m AS
+SELECT o.*, hour(created_ist) AS hr,
+  0.22 * (gmv - discount - refunded) + delivery_fee AS net_rev,
+  rc.rider_cost_per_order AS rider, 7.0 AS packaging
+FROM o JOIN 'data/cost_rider_by_hour.csv' rc ON rc.hour = hour(o.created_ist)
+WHERE since_launch
+""")
+con.execute(f"""
+CREATE VIEW store_cost AS
+SELECT city, count(*) * {NIGHTS} * 2300.0 AS cost
+FROM 'data/stores.csv' WHERE lower(night_enabled::VARCHAR) = 'true' GROUP BY city
+""")
+print("check last order:", con.execute("SELECT max(created_ist) FROM m").fetchone()[0])
+print("check night orders at non-night stores:", con.execute("""
+  SELECT count(*) FROM m JOIN 'data/stores.csv' s USING (store_id)
+  WHERE hr < 4 AND lower(s.night_enabled::VARCHAR) <> 'true'""").fetchone()[0])
+
 q = {
 "Q1 delivered orders": "SELECT count(*) FROM o",
 "Q2 net GMV by city": """SELECT city, round(sum(gmv - refunded), 2) AS net_gmv
@@ -23,6 +43,24 @@ q = {
 "Q5 on-time %": """SELECT period,
   round(100 * avg(CASE WHEN delivered_minutes <= promised_minutes THEN 1 ELSE 0 END), 2)
   FROM o WHERE since_launch GROUP BY period""",
+"Q6 margin per order": """SELECT period,
+  round((sum(net_rev - rider - packaging)
+    - CASE WHEN period = 'night' THEN (SELECT sum(cost) FROM store_cost) ELSE 0 END) / count(*), 2)
+  FROM m GROUP BY period""",
+"Q7 night margin per order by city": """WITH n AS (
+  SELECT city, count(*) AS orders, sum(net_rev - rider - packaging) AS contrib
+  FROM m WHERE period = 'night' GROUP BY city)
+  SELECT city, round((contrib - cost) / orders, 2) AS per_order
+  FROM n JOIN store_cost USING (city) ORDER BY per_order""",
+"M2 margin by hour band and city": """WITH b AS (
+  SELECT city, hr // 4 * 4 AS band, count(*) AS orders, sum(gmv) AS gmv,
+    sum(net_rev) AS net_rev, sum(rider) AS rider, sum(packaging) AS packaging
+  FROM m GROUP BY 1, 2)
+  SELECT city, band, orders, round(gmv / orders, 2), round(net_rev / orders, 2),
+    round(rider / orders, 2), round(packaging / orders, 2),
+    round(CASE WHEN band = 0 THEN cost ELSE 0 END / orders, 2) AS store,
+    round((net_rev - rider - packaging - CASE WHEN band = 0 THEN cost ELSE 0 END) / orders, 2) AS margin
+  FROM b JOIN store_cost USING (city) ORDER BY city, band""",
 "Q8 night repeat rate %": """WITH c AS (
   SELECT customer_id, count(*) AS n FROM o
   WHERE since_launch AND period = 'night' GROUP BY 1)
