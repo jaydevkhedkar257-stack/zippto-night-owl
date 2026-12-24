@@ -26,7 +26,7 @@ SELECT round(100.0 * count(*) FILTER (WHERE period = 'night') / count(*), 2)
 
 ## Q4 AOV
 
-Result: [('day', 575.3), ('night', 475.08)]
+Result: [('night', 475.08), ('day', 575.3)]
 
 ```sql
 SELECT period, round(avg(gmv), 2) FROM o WHERE since_launch GROUP BY period
@@ -94,7 +94,7 @@ WITH c AS (
 
 ## Q9 refund rate %
 
-Result: [('day', 1.81), ('night', 2.719)]
+Result: [('night', 2.719), ('day', 1.81)]
 
 ```sql
 SELECT period, round(100 * sum(refunded) / sum(gmv), 3)
